@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: lab-delay-assistant
+Version: 0.1.0
+Summary: Healthians Lab Report Delay and Recovery Assistant
+Requires-Python: >=3.11
+Requires-Dist: ollama==0.4.7
+Requires-Dist: chromadb==0.6.3
+Requires-Dist: pydantic==2.10.6
+Requires-Dist: fastapi==0.115.8
+Requires-Dist: uvicorn==0.34.0
+Requires-Dist: typer==0.15.1
+Provides-Extra: dev
+Requires-Dist: pytest==8.3.4; extra == "dev"
+Requires-Dist: httpx==0.28.1; extra == "dev"
