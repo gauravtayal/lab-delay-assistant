@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "environment": "synthetic_take_home",
+    "timezone": "Asia/Kolkata",
+    "reference_clock_now": "2026-12-14T18:00:00+05:30",
+    "notes": "All customer accounts, bookings, and tickets are synthetic."
+  },
+  "customers": [
+    {
+      "customer_id": "CUST-1001",
+      "name": "Aarav Sharma",
+      "phone": "+91-9800001001",
+      "email": "aarav.sharma@example.test",
+      "preferred_language": "hinglish"
+    },
+    {
+      "customer_id": "CUST-1002",
+      "name": "Priya Verma",
+      "phone": "+91-9800001002",
+      "email": "priya.verma@example.test",
+      "preferred_language": "en"
+    },
+    {
+      "customer_id": "CUST-1003",
+      "name": "Rohan Mehta",
+      "phone": "+91-9800001003",
+      "email": "rohan.mehta@example.test",
+      "preferred_language": "hi"
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "BK-2026-9001",
+      "customer_id": "CUST-1001",
+      "package_name": "Complete Health Checkup",
+      "sample_status": "PROCESSING",
+      "promised_time": "2026-12-14T17:00:00+05:30",
+      "verified_eta": "2026-12-14T20:00:00+05:30",
+      "rejection_reason": null,
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9002",
+      "customer_id": "CUST-1001",
+      "package_name": "Lipid Profile",
+      "sample_status": "PROCESSING",
+      "promised_time": "2026-12-14T16:00:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": null,
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9003",
+      "customer_id": "CUST-1001",
+      "package_name": "Thyroid Panel (TSH)",
+      "sample_status": "PROCESSING",
+      "promised_time": "2026-12-14T13:00:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": null,
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9004",
+      "customer_id": "CUST-1001",
+      "package_name": "Vitamin D3 Test",
+      "sample_status": "SAMPLE_REJECTED",
+      "promised_time": "2026-12-14T15:00:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": "Hemolyzed sample",
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9005",
+      "customer_id": "CUST-1002",
+      "package_name": "HbA1c Test",
+      "sample_status": "PROCESSING",
+      "promised_time": "2026-12-14T18:00:00+05:30",
+      "verified_eta": "2026-12-14T21:30:00+05:30",
+      "rejection_reason": null,
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9006",
+      "customer_id": "CUST-1002",
+      "package_name": "Liver Function Test (LFT)",
+      "sample_status": "PROCESSING",
+      "promised_time": "2026-12-14T12:30:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": null,
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9007",
+      "customer_id": "CUST-1002",
+      "package_name": "Kidney Function Test (KFT)",
+      "sample_status": "REPORT_READY",
+      "promised_time": "2026-12-14T14:00:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": null,
+      "report_url": "https://reports.example.test/BK-2026-9007.pdf"
+    },
+    {
+      "booking_id": "BK-2026-9008",
+      "customer_id": "CUST-1003",
+      "package_name": "Full Body Checkup",
+      "sample_status": "SAMPLE_REJECTED",
+      "promised_time": "2026-12-14T11:00:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": "Insufficient sample volume",
+      "report_url": null
+    },
+    {
+      "booking_id": "BK-2026-9009",
+      "customer_id": "CUST-1003",
+      "package_name": "Complete Blood Count (CBC)",
+      "sample_status": "PROCESSING",
+      "promised_time": "2026-12-14T15:30:00+05:30",
+      "verified_eta": null,
+      "rejection_reason": null,
+      "report_url": null
+    }
+  ],
+  "seeded_tickets": [
+    {
+      "ticket_id": "TKT-2026-0001",
+      "idempotency_key": "seed-req-0001",
+      "booking_id": "BK-2026-9008",
+      "customer_id": "CUST-1003",
+      "queue": "OPERATIONS",
+      "reason": "SAMPLE_REJECTED",
+      "refund_requested": false,
+      "sop_version": "2.0",
+      "created_at": "2026-12-14T16:45:00+05:30",
+      "status": "OPEN"
+    }
+  ]
+}
