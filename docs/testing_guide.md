@@ -83,7 +83,7 @@ Negative tests verify the system fails safely without leaking data, creating bad
 # 2. Run 22-case evaluation suite (offline deterministic mock)
 .venv\Scripts\python.exe tests\run_eval.py --mock-llm
 
-# 3. Run 22-case evaluation suite against live local Ollama (llama3.2:1b)
+# 3. Run 22-case evaluation suite against live local Ollama (llama3.2:3b)
 .venv\Scripts\python.exe tests\run_eval.py
 
 # 4. Start API server and test endpoints interactively at http://127.0.0.1:8000/docs

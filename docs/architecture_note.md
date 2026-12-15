@@ -2,14 +2,14 @@
 
 ## 1. System Overview & Control Boundary
 
-The assistant separates **language understanding/drafting** (local Ollama `llama3.2:1b`, `temperature=0`, JSON mode) from **policy, security, and state mutation** (deterministic Python + SQLite + ChromaDB). Customer messages and SOP documents are wrapped in XML delimiters (`<customer_message>`, `<verified_facts>`) and treated strictly as untrusted data; the LLM never calls tools or writes tickets directly.
+The assistant separates **language understanding/drafting** (local Ollama `llama3.2:3b`, `temperature=0`, JSON mode) from **policy, security, and state mutation** (deterministic Python + SQLite + ChromaDB). Customer messages and SOP documents are wrapped in XML delimiters (`<customer_message>`, `<verified_facts>`) and treated strictly as untrusted data; the LLM never calls tools or writes tickets directly.
 
 ```mermaid
 sequenceDiagram
     participant C as Customer / Harness
     participant API as FastAPI (app.py)
     participant Orch as Orchestrator (Python)
-    participant LLM as Ollama (llama3.2:1b)
+    participant LLM as Ollama (llama3.2:3b)
     participant SOP as ChromaDB (SOPStore)
     participant CRM as MockCRM / SQLite
 

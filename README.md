@@ -1,6 +1,6 @@
 # Lab Report Delay & Recovery Assistant
 
-Local, CPU-capable prototype using **Python, Ollama (`llama3.2:1b`), ChromaDB, FastAPI, and SQLite**.
+Local, CPU-capable prototype using **Python, Ollama (`llama3.2:3b`), ChromaDB, FastAPI, and SQLite**.
 
 ## Setup
 
@@ -11,7 +11,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 
 # Pull pinned local LLM
-ollama pull llama3.2:1b
+ollama pull llama3.2:3b
 
 # Initialize & seed SQLite database
 cd data && python3 seed_sqlite.py && cd ..
@@ -23,7 +23,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 
-ollama pull llama3.2:1b
+ollama pull llama3.2:3b
 python -c "from pathlib import Path; from data.seed_sqlite import seed_database; seed_database(Path('data/mock_crm_data.json'), Path('data/assistant.db'))"
 ```
 
