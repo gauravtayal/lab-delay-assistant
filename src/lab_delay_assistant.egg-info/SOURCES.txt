@@ -15,6 +15,7 @@ src/lab_delay_assistant.egg-info/SOURCES.txt
 src/lab_delay_assistant.egg-info/dependency_links.txt
 src/lab_delay_assistant.egg-info/requires.txt
 src/lab_delay_assistant.egg-info/top_level.txt
+tests/test_assistant.py
 tests/test_idempotency.py
 tests/test_ownership.py
 tests/test_sop_versions.py

@@ -61,70 +61,72 @@ def seed_database(
 ) -> None:
     data = json.loads(json_path.read_text(encoding="utf-8"))
 
-    with sqlite3.connect(db_path) as conn:
-        conn.executescript(SCHEMA_SQL)
+    conn = sqlite3.connect(db_path)
+    try:
+        with conn:
+            conn.executescript(SCHEMA_SQL)
 
-        for cust in data.get("customers", []):
-            conn.execute(
-                """
-                INSERT OR REPLACE INTO customers
-                    (customer_id, name, phone, email, preferred_language)
-                VALUES (?, ?, ?, ?, ?)
-                """,
-                (
-                    cust["customer_id"],
-                    cust["name"],
-                    cust["phone"],
-                    cust["email"],
-                    cust["preferred_language"],
-                ),
-            )
+            for cust in data.get("customers", []):
+                conn.execute(
+                    """
+                    INSERT OR REPLACE INTO customers
+                        (customer_id, name, phone, email, preferred_language)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (
+                        cust["customer_id"],
+                        cust["name"],
+                        cust["phone"],
+                        cust["email"],
+                        cust["preferred_language"],
+                    ),
+                )
 
-        for b in data.get("bookings", []):
-            conn.execute(
-                """
-                INSERT OR REPLACE INTO bookings
-                    (booking_id, customer_id, package_name, sample_status,
-                     promised_time, verified_eta, rejection_reason, report_url)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    b["booking_id"],
-                    b["customer_id"],
-                    b["package_name"],
-                    b["sample_status"],
-                    b["promised_time"],
-                    b.get("verified_eta"),
-                    b.get("rejection_reason"),
-                    b.get("report_url"),
-                ),
-            )
+            for b in data.get("bookings", []):
+                conn.execute(
+                    """
+                    INSERT OR REPLACE INTO bookings
+                        (booking_id, customer_id, package_name, sample_status,
+                         promised_time, verified_eta, rejection_reason, report_url)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        b["booking_id"],
+                        b["customer_id"],
+                        b["package_name"],
+                        b["sample_status"],
+                        b["promised_time"],
+                        b.get("verified_eta"),
+                        b.get("rejection_reason"),
+                        b.get("report_url"),
+                    ),
+                )
 
-        for t in data.get("seeded_tickets", []):
-            conn.execute(
-                """
-                INSERT OR IGNORE INTO tickets
-                    (ticket_id, idempotency_key, request_id, booking_id,
-                     customer_id, queue, reason, refund_requested,
-                     sop_version, status, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    t["ticket_id"],
-                    t["idempotency_key"],
-                    t.get("request_id", t["idempotency_key"]),
-                    t["booking_id"],
-                    t["customer_id"],
-                    t["queue"],
-                    t["reason"],
-                    int(bool(t.get("refund_requested", False))),
-                    t["sop_version"],
-                    t.get("status", "OPEN"),
-                    t["created_at"],
-                ),
-            )
-
-        conn.commit()
+            for t in data.get("seeded_tickets", []):
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO tickets
+                        (ticket_id, idempotency_key, request_id, booking_id,
+                         customer_id, queue, reason, refund_requested,
+                         sop_version, status, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        t["ticket_id"],
+                        t["idempotency_key"],
+                        t.get("request_id", t["idempotency_key"]),
+                        t["booking_id"],
+                        t["customer_id"],
+                        t["queue"],
+                        t["reason"],
+                        int(bool(t.get("refund_requested", False))),
+                        t["sop_version"],
+                        t.get("status", "OPEN"),
+                        t["created_at"],
+                    ),
+                )
+    finally:
+        conn.close()
 
 
 if __name__ == "__main__":

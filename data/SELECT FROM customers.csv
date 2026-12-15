@@ -1,0 +1,4 @@
+﻿name,customer_id,phone,email,preferred_language
+Aarav Sharma,CUST-1001,+91-9800001001,aarav.sharma@example.test,hinglish
+Priya Verma,CUST-1002,+91-9800001002,priya.verma@example.test,en
+Rohan Mehta,CUST-1003,+91-9800001003,rohan.mehta@example.test,hi
